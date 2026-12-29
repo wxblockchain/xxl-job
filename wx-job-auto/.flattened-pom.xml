@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.wxbc.wx-base</groupId>
   <artifactId>wx-job-auto</artifactId>
-  <version>1.1.1</version>
+  <version>1.1.2</version>
   <packaging>pom</packaging>
   <name>wx-job-auto</name>
   <description>实现Spring定时任务与XXL-JOB灵活切换</description>
@@ -53,7 +53,7 @@
     <maven-source-plugin.version>3.2.1</maven-source-plugin.version>
     <xxl-job.version>2.4.1</xxl-job.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <revision>1.1.1</revision>
+    <revision>1.1.2</revision>
     <maven.compiler.source>8</maven.compiler.source>
   </properties>
   <dependencyManagement>

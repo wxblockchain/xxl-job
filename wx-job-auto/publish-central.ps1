@@ -1,4 +1,4 @@
-﻿# Windows 本机用：在临时副本里把 com.wxbc 换成 com.wxblockchain，签名并发布到 Maven Central
+﻿# Windows 本机用：在临时副本里把 com.wxbc.wx-base 换成 com.wxblockchain，签名并发布到 Maven Central
 # 只发布已经 git commit 的内容
 $ErrorActionPreference = 'Stop'
 $tmp = Join-Path ([IO.Path]::GetTempPath()) "central-$([guid]::NewGuid())"
@@ -10,7 +10,7 @@ try {
         $xml = [IO.File]::ReadAllText($_.FullName)
         if ($xml.Contains('>TODO<')) { throw "先填好 TODO：$($_.FullName)" }
         if ($xml.Contains('-SNAPSHOT</version>')) { throw "Central 不接受 SNAPSHOT 版本：$($_.FullName)" }
-        [IO.File]::WriteAllText($_.FullName, $xml.Replace('<groupId>com.wxbc', '<groupId>com.wxblockchain'))
+        [IO.File]::WriteAllText($_.FullName, $xml.Replace('<groupId>com.wxbc.wx-base', '<groupId>com.wxblockchain'))
     }
     mvn -B -Pcentral clean deploy @args
     if ($LASTEXITCODE -ne 0) { throw '发布失败，看上面的 Maven 日志' }
