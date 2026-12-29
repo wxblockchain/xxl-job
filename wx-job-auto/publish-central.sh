@@ -2,7 +2,8 @@
 # 云效流水线用：在临时副本里把 com.wxbc 换成 com.wxblockchain，签名并发布到 Maven Central
 set -euo pipefail
 cd "$(dirname "$0")"
-: "${CENTRAL_USER:?缺少}" "${CENTRAL_PASS:?缺少}" "${SIGNING_KEY_BASE64:?缺少}" "${SIGNING_PASSWORD:?缺少}"
+: "${CENTRAL_USER:?缺少}" "${CENTRAL_PASS:?缺少}" "${SIGNING_KEY_BASE64:?缺少}"
+SIGNING_PASSWORD="${SIGNING_PASSWORD:-}"
 export CENTRAL_USER CENTRAL_PASS
 
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
