@@ -34,7 +34,7 @@ public class XxlJobConfig {
 //    private int logRetentionDays;
 
 
-    @Bean
+     @Bean(destroyMethod = "destroy")
     public XxlJobSpringExecutor xxlJobExecutor(XxlJobAutoConfigProperties properties) {
         XxlJobSpringExecutor xxlJobSpringExecutor = new XxlJobSpringExecutor();
         xxlJobSpringExecutor.setAdminAddresses(properties.getAdmin().getAddresses());
@@ -45,8 +45,9 @@ public class XxlJobConfig {
         xxlJobSpringExecutor.setAccessToken(properties.getExecutor().getAccessToken());
         xxlJobSpringExecutor.setLogPath(properties.getExecutor().getLogpath());
         xxlJobSpringExecutor.setLogRetentionDays(properties.getExecutor().getLogretentiondays());
-
         return xxlJobSpringExecutor;
     }
+
+
 
 }

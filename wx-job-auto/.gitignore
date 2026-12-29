@@ -33,3 +33,6 @@ build/
 
 ### Mac OS ###
 .DS_Store
+/jobhandler/
+/.cursor/rules/myrule.mdc
+/.cursor/rules/projecctrule.mdc

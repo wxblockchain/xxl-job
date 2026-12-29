@@ -32,4 +32,8 @@ public interface JobInfoService {
      * @param xxlJobInfo 任务信息
      */
     Boolean updateJobInfo(XxlJobInfo xxlJobInfo);
+
+    void stopJobInfo(int id);
+
+    List<XxlJobInfo> getJobsByGroupId(int id);
 }

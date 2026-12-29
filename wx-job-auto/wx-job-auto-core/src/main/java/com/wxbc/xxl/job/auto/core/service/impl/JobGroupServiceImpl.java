@@ -3,6 +3,7 @@ package com.wxbc.xxl.job.auto.core.service.impl;
 
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
+import cn.hutool.json.JSON;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
@@ -69,9 +70,9 @@ public class JobGroupServiceImpl implements JobGroupService {
     @Override
     public List<XxlJobGroup> getJobGroup() {
         String url = adminAddresses + "/jobgroup/pageList";
-        HttpResponse response = HttpRequest.post(url)
+        HttpResponse response = HttpRequest.post(url).timeout(30000)
                 .form("appname", appName)
-                .form("title", title)
+                .form("groupName", groupName)
                 .cookie(jobLoginService.getCookie())
                 .execute();
 
@@ -86,7 +87,7 @@ public class JobGroupServiceImpl implements JobGroupService {
     @Override
     public boolean autoRegisterGroup() {
         String url = adminAddresses + "/jobgroup/save";
-        HttpRequest httpRequest = HttpRequest.post(url)
+        HttpRequest httpRequest = HttpRequest.post(url).timeout(30000)
                 .form("appname", appName)
                 .form("groupName", groupName)
                 .form("title", title);
@@ -101,10 +102,11 @@ public class JobGroupServiceImpl implements JobGroupService {
 
         HttpResponse response = httpRequest.cookie(jobLoginService.getCookie())
                 .execute();
-        Object code = JSONUtil.parse(response.body()).getByPath("code");
+        JSON json = JSONUtil.parse(response.body());
+        Object code = json.getByPath("code");
         if(!code.equals(200)){
-            log.error(">>>>>>>>>>> xxl-job auto register group fail!msg[{}]",JSONUtil.parse(response.body()).getByPath("msg"));
-            return false;
+            log.error(">>>>>>>>>>> xxl-job auto register group fail!msg[{}]",json.getByPath("msg"));
+            throw new RuntimeException(""+json.getByPath("msg"));
         }
         return true;
     }
@@ -114,7 +116,7 @@ public class JobGroupServiceImpl implements JobGroupService {
         List<XxlJobGroup> jobGroup = getJobGroup();
         Optional<XxlJobGroup> has = jobGroup.stream()
                 .filter(xxlJobGroup -> xxlJobGroup.getAppname().equals(appName)
-                        && xxlJobGroup.getTitle().equals(title)&&xxlJobGroup.getGroupName().equals(groupName))
+                        &&xxlJobGroup.getGroupName().equals(groupName))
                 .findAny();
         return has.isPresent();
     }

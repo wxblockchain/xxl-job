@@ -7,7 +7,7 @@
   <version>${revision}</version>
   <packaging>pom</packaging>
   <name>wx-job-auto</name>
-  <url>http://www.powerjob.tech</url>
+  <url>https://wxblockchain.com</url>
   <description>实现Spring定时任务与XXL-JOB灵活切换</description>
   <licenses>
     <license>
@@ -16,6 +16,17 @@
       <distribution>repo</distribution>
     </license>
   </licenses>
+  <developers>
+    <developer>
+      <id>chenyong</id>
+      <name>陈勇</name>
+    </developer>
+  </developers>
+  <scm>
+    <url>https://wxblockchain.com</url>
+    <connection>scm:git:https://git.i.wxblockchain.com/Everest/infrastructure/xxl-job/src/wx-job-auto.git</connection>
+    <developerConnection>scm:git:https://git.i.wxblockchain.com/Everest/infrastructure/xxl-job/src/wx-job-auto.git</developerConnection>
+  </scm>
 
 
 
@@ -30,7 +41,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>8</maven.compiler.source>
     <maven.compiler.target>8</maven.compiler.target>
-    <xxl-job.version>2.3.1</xxl-job.version>
+    <xxl-job.version>2.4.1</xxl-job.version>
     <spring-boot.version>2.7.5</spring-boot.version>
     <hutool.version>5.8.18</hutool.version>
     <lombok.version>1.18.26</lombok.version>
@@ -40,7 +51,7 @@
     <maven-javadoc-plugin.version>3.2.0</maven-javadoc-plugin.version>
     <maven-jar-plugin.version>3.2.0</maven-jar-plugin.version>
 
-    <revision>1.0.0.1-SNAPSHOT</revision>
+    <revision>1.1.1</revision>
   </properties>
 
   <dependencyManagement>
@@ -174,4 +185,43 @@
 
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <id>central</id>
+      <properties>
+        <doclint>none</doclint>
+      </properties>
+      <build>
+        <plugins>
+          <!-- 根 build 已绑定 maven-source-plugin:jar-no-fork（package 阶段），此处不再重复声明 -->
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.12.0</version>
+            <configuration><encoding>UTF-8</encoding><failOnError>false</failOnError></configuration>
+            <executions><execution><id>central-javadocs</id><goals><goal>jar</goal></goals></execution></executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.8</version>
+            <executions><execution><id>central-sign</id><phase>verify</phase><goals><goal>sign</goal></goals></execution></executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.12.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <!-- 校验通过后直接公开，不可撤回 -->
+              <autoPublish>true</autoPublish>
+              <waitUntil>validated</waitUntil>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

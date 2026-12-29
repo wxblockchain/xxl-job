@@ -14,4 +14,6 @@ import org.springframework.context.annotation.Configuration;
 @ConditionalOnProperty(name = "xxl.job.enable",havingValue = "true")
 @ComponentScan("com.wxbc.xxl.job.auto")
 public class XxlJobAutoConfiguration {
+
+
 }

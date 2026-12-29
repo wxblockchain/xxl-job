@@ -10,7 +10,7 @@
 <dependency>
     <groupId>com.wxbc</groupId>
     <artifactId>wx-job-auto-spring-boot-starter</artifactId>
-    <version>1.0.0.1-SNAPSHOT</version> <!-- 请替换为实际版本 -->
+    <version>1.0.0.2-SNAPSHOT</version> <!-- 请替换为实际版本 -->
 </dependency>
 ```
 
@@ -23,12 +23,11 @@
 ```properties
 # XXL-JOB Admin 地址
 xxl.job.admin.addresses=http://localhost:8080/xxl-job-admin
-
+xxl.job.enable=true
 # XXL-JOB 执行器配置
 xxl.job.executor.appname=your-app-name
-xxl.job.executor.ip=
-xxl.job.executor.port=9999
-xxl.job.executor.logpath=/data/applogs/xxl-job/jobhandler
+
+xxl.job.executor.logpath=/app/xxljoblogs/xxl-job/jobhandler
 xxl.job.executor.logretentiondays=30
 ```
 
@@ -37,13 +36,12 @@ xxl.job.executor.logretentiondays=30
 ```yaml
 xxl:
   job:
+    enable: true
     admin:
       addresses: http://localhost:8080/xxl-job-admin
     executor:
       appname: your-app-name
-      ip: 
-      port: 9999
-      logpath: /data/applogs/xxl-job/jobhandler
+      logpath: /app/xxljoblogs/xxl-job/jobhandler
       logretentiondays: 30
 ```
 
@@ -56,7 +54,7 @@ xxl:
 *   `xxl.job.admin.addresses`: XXL-JOB Admin 的地址。如果您的 Admin 部署在多个节点上，可以使用逗号分隔多个地址。
 *   `xxl.job.executor.appname`: 执行器的应用名称。这个名称会在 XXL-JOB Admin 界面中显示，用于标识不同的执行器应用。请确保每个执行器的 `appname` 是唯一的。
 *   `xxl.job.executor.ip`: 执行器的 IP 地址。通常情况下，可以留空，系统会自动获取本机 IP。如果您的服务器有多个网卡或需要指定特定的 IP，可以在这里配置。
-*   `xxl.job.executor.port`: 执行器的端口号。执行器会监听此端口，用于接收 XXL-JOB Admin 的调度请求。请确保此端口在服务器上是开放且未被占用的。
+*   `xxl.job.executor.port`: 执行器的端口号。默认9999,执行器会监听此端口，用于接收 XXL-JOB Admin 的调度请求。请确保此端口在服务器上是开放且未被占用的。
 *   `xxl.job.executor.logpath`: 执行器任务日志的存储路径。任务执行的日志会写入到此目录下。
 *   `xxl.job.executor.logretentiondays`: 执行器任务日志的保留天数。超过此天数的日志将被自动清理。
 
@@ -112,7 +110,7 @@ public class SampleJob {
 ## 6. 注意事项
 
 *   确保您的 Spring Boot 应用中启用了定时任务功能，例如在主应用类上添加 `@EnableScheduling` 注解（如果您的 Spring Boot 版本没有自动启用）。
-*   `xxl-job-auto` 兼容 `@Scheduled` 的 `fixedRate`, `fixedDelay`, `cron` 等属性。
+*   `xxl-job-auto` 兼容 `@Scheduled` 的 `fixedRate`, `cron` 等属性。
 *   任务的参数和返回值处理可能需要根据您的具体需求进行调整。
 
 希望这份文档能帮助您顺利接入 `xxl-job-auto`。

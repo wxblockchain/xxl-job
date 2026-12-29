@@ -17,7 +17,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
+import javax.annotation.PreDestroy;
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -68,6 +70,7 @@ public class JobInfoServiceImpl implements JobInfoService {
     public Integer addJobInfo(XxlJobInfo xxlJobInfo) {
         String url = adminAddresses + "/jobinfo/add";
         Map<String, Object> paramMap = MyBeanUtil.beanToMap(xxlJobInfo);
+        log.info("add jobInfo paramMap[{}]", paramMap);
         HttpResponse response = HttpRequest.post(url)
                 .form(paramMap)
                 .cookie(jobLoginService.getCookie())
@@ -77,9 +80,11 @@ public class JobInfoServiceImpl implements JobInfoService {
         Object code = json.getByPath("code");
         if (code.equals(200)) {
             return Convert.toInt(json.getByPath("content"));
+        }else{
+            log.error("add jobInfo error! massage[{}]", json.getByPath("msg"));
+            throw new RuntimeException(""+json.getByPath("msg"));
         }
-        log.error("add jobInfo error! massage[{}]", json.getByPath("msg"));
-        return null;
+
     }
 
 
@@ -87,8 +92,13 @@ public class JobInfoServiceImpl implements JobInfoService {
     public Boolean updateJobInfo(XxlJobInfo xxlJobInfo) {
         String url = adminAddresses + "/jobinfo/update";
         Map<String, Object> paramMap = MyBeanUtil.beanToMap(xxlJobInfo);
+
+        paramMap.remove("addTime");
+        paramMap.remove("updateTime");
+        paramMap.remove("glueUpdatetime");
+        log.info("update jobInfo paramMap[{}]", paramMap);
         HttpResponse response = HttpRequest.post(url)
-                .form(paramMap)
+                .form(paramMap).timeout(30000)
                 .cookie(jobLoginService.getCookie())
                 .execute();
 
@@ -96,8 +106,50 @@ public class JobInfoServiceImpl implements JobInfoService {
         Object code = json.getByPath("code");
         if (code.equals(200)) {
             return true;
+        }else{
+
+            log.error("update jobInfo error! message[{}]", json.getByPath("msg"));
+            throw new RuntimeException(""+json.getByPath("msg"));
         }
-        log.error("update jobInfo error! message[{}]", json.getByPath("msg"));
-        return false;
     }
+
+    @Override
+    public void stopJobInfo(int id) {
+        String url = adminAddresses + "/jobinfo/stop";
+        HttpResponse response = HttpRequest.post(url).timeout(30000)
+                .form("id", id)
+                .cookie(jobLoginService.getCookie())
+                .execute();
+
+        JSON json = JSONUtil.parse(response.body());
+        Object code = json.getByPath("code");
+        if (!code.equals(200)) {
+            log.error("stop jobInfo error! message[{}]", json.getByPath("msg"));
+            throw new RuntimeException(""+json.getByPath("msg"));
+        }
+
+    }
+
+    @Override
+    public List<XxlJobInfo> getJobsByGroupId(int jobGroupId) {
+        String url = adminAddresses + "/jobinfo/pageList";
+        HttpResponse response = HttpRequest.post(url).timeout(30000)
+                .form("jobGroup", jobGroupId)
+                .form("triggerStatus", -1)
+                .form("length", 2000)
+                .cookie(jobLoginService.getCookie())
+                .execute();
+
+        String body = response.body();
+        JSONArray array = JSONUtil.parse(body).getByPath("data", JSONArray.class);
+        if(array!=null&&array.size()>0) {
+            return array.stream()
+                    .map(o -> JSONUtil.toBean((JSONObject) o, XxlJobInfo.class))
+                    .collect(Collectors.toList());
+        }else {
+            return new ArrayList<>();
+        }
+    }
+
+
 }

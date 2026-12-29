@@ -52,7 +52,7 @@ public class JobLoginServiceImpl implements JobLoginService {
     @Override
     public void login() {
         String url = adminAddresses + "/login";
-        HttpResponse response = HttpRequest.post(url)
+        HttpResponse response = HttpRequest.post(url).timeout(30000)
                 .form("userName", username)
                 .form("password", password)
                 .execute();

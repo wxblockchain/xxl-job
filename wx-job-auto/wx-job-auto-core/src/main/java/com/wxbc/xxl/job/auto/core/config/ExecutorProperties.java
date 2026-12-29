@@ -37,4 +37,5 @@ public class ExecutorProperties {
     String      accessToken;
     String      ip;
     int      port;
+    String      alarmEmail;
 }

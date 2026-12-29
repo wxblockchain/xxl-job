@@ -1,19 +1,27 @@
 server:
   port: 8081
+  shutdown: graceful
 spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
   application:
-    name: xxlJobAuto
+    name: xxljobexampledev
 xxl:
   job:
     # 自动注册自定义新增配置项 是否使用Xxl实现定时任务
     enable: true
-    accessToken: ${XXL_JOB_ACCESS_TOKEN:}
+ #   excludes:
+  #    - com.wxbc.job.auto.samples.job.XxlJobAutoSamplesJob#cronJob2
+    includes:
+  #    - com.wxbc.job.auto.samples.job.XxlJobAutoSamplesJob#fixedRateJob2
     admin:
-      addresses: http://localhost:8080/xxl-job-admin
+      addresses: https://xxljobdev.i.wxblockchain.com
+  #    addresses: http://127.0.0.1:8899/xxl-job-admin
       # 以下admin配置为自动注册自定义新增配置项，必须项
-      username: admin                         #admin 用户名
-      password: ${XXL_JOB_ADMIN_PASSWORD:}                        #admin 密码
+      username: devapi                         # 用户名
+      password: ${XXL_JOB_ADMIN_PASSWORD:}                        # 密码
     executor:
+
       appname: ${spring.application.name}
 
 
@@ -25,3 +33,6 @@ xxl:
       addressType: 0      #执行器地址类型：0=自动注册、1=手动录入，默认为0
       title: ${spring.application.name}    #执行器名称
       group-name: sample-group
+      access-token: ${XXL_JOB_ACCESS_TOKEN:}
+      alarm-email: chenyong22@wxblockchain.com
+

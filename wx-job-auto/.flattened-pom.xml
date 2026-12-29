@@ -4,11 +4,11 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.wxbc.wx-base</groupId>
   <artifactId>wx-job-auto</artifactId>
-  <version>1.0.0.1-SNAPSHOT</version>
+  <version>1.1.1</version>
   <packaging>pom</packaging>
   <name>wx-job-auto</name>
   <description>实现Spring定时任务与XXL-JOB灵活切换</description>
-  <url>http://www.powerjob.tech</url>
+  <url>https://wxblockchain.com</url>
   <licenses>
     <license>
       <name>Apache License, Version 2.0</name>
@@ -16,10 +16,21 @@
       <distribution>repo</distribution>
     </license>
   </licenses>
+  <developers>
+    <developer>
+      <id>chenyong</id>
+      <name>陈勇</name>
+    </developer>
+  </developers>
   <modules>
     <module>wx-job-auto-core</module>
     <module>wx-job-auto-spring-boot-starter</module>
   </modules>
+  <scm>
+    <connection>scm:git:https://git.i.wxblockchain.com/Everest/infrastructure/xxl-job/src/wx-job-auto.git</connection>
+    <developerConnection>scm:git:https://git.i.wxblockchain.com/Everest/infrastructure/xxl-job/src/wx-job-auto.git</developerConnection>
+    <url>https://wxblockchain.com</url>
+  </scm>
   <distributionManagement>
     <repository>
       <id>releases</id>
@@ -40,9 +51,9 @@
     <maven-jar-plugin.version>3.2.0</maven-jar-plugin.version>
     <maven.compiler.target>8</maven.compiler.target>
     <maven-source-plugin.version>3.2.1</maven-source-plugin.version>
-    <xxl-job.version>2.3.1</xxl-job.version>
+    <xxl-job.version>2.4.1</xxl-job.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <revision>1.0.0.1-SNAPSHOT</revision>
+    <revision>1.1.1</revision>
     <maven.compiler.source>8</maven.compiler.source>
   </properties>
   <dependencyManagement>
@@ -154,4 +165,56 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>central</id>
+      <build>
+        <plugins>
+          <plugin>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.12.0</version>
+            <executions>
+              <execution>
+                <id>central-javadocs</id>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+              </execution>
+            </executions>
+            <configuration>
+              <encoding>UTF-8</encoding>
+              <failOnError>false</failOnError>
+            </configuration>
+          </plugin>
+          <plugin>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.8</version>
+            <executions>
+              <execution>
+                <id>central-sign</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.12.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>true</autoPublish>
+              <waitUntil>validated</waitUntil>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+      <properties>
+        <doclint>none</doclint>
+      </properties>
+    </profile>
+  </profiles>
 </project>
